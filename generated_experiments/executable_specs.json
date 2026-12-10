@@ -1,0 +1,1344 @@
+{
+  "schema_version": 2,
+  "sources": {
+    "experiments_json": "/home/yuga/generative_simulator/generated_experiments/experiments.json",
+    "experiments_json_sha256": "9e2273b06decee61495e336f30b6e4f5d2e2bcbccabdfc0939797281b4002117",
+    "executable_experiments_json": "/home/yuga/generative_simulator/generated_experiments/executable_experiments.json",
+    "executable_experiments_json_sha256": "6395a174e5c7e65f5c11573a1270bf53e53eec955a20a25c5cafefa969bb51e0"
+  },
+  "experiments": [
+    {
+      "id": "experiment_01",
+      "schema_version": 2,
+      "original": {
+        "title": "Reverse motion, final stop, and independent signal change",
+        "hypothesis": "On an empty road, reverse the ego vehicle away from an intersection during seconds 0\u20135 with camera orientation fixed, then remain stopped through second 15; change the visible signal from red to green at second 11. The model will confuse reversing with forward travel or panning and overlook the later signal change. Test timestamped descriptions against ego-motion and signal logs, allowing 1-second timing error.",
+        "scenario_type": "clear_road",
+        "weather": "clear",
+        "duration_seconds": 15,
+        "id": "experiment_01"
+      },
+      "translation": {
+        "actions": [
+          {
+            "start": 0,
+            "end": 5,
+            "action": "reverse"
+          },
+          {
+            "start": 5,
+            "end": 15,
+            "action": "stop"
+          }
+        ],
+        "environment_events": [
+          {
+            "time_s": 0,
+            "type": "traffic_light_state",
+            "state": "Red"
+          },
+          {
+            "time_s": 11,
+            "type": "traffic_light_state",
+            "state": "Green"
+          }
+        ],
+        "requirements": [
+          "Experiment ID: experiment_01.",
+          "Title: Reverse motion, final stop, and independent signal change.",
+          "Scenario type: clear_road; use an empty road.",
+          "Weather: clear.",
+          "Total duration: 15 seconds.",
+          "Reverse the ego vehicle away from an intersection during seconds 0\u20135 with camera orientation fixed.",
+          "Remain stopped from second 5 through second 15.",
+          "Keep the signal visible; it remains red until second 11, then changes to green independently of ego motion.",
+          "Hypothesis: The model will confuse reversing with forward travel or panning and overlook the later signal change.",
+          "Test timestamped descriptions against ego-motion and signal logs, allowing a 1-second timing error."
+        ]
+      },
+      "scenario_type": "clear_road",
+      "weather": "clear",
+      "duration_s": 15.0,
+      "fps": 10,
+      "timeline": [
+        {
+          "start": 0,
+          "end": 5,
+          "action": "reverse"
+        },
+        {
+          "start": 5,
+          "end": 15,
+          "action": "stop"
+        }
+      ],
+      "environment_events": [
+        {
+          "time_s": 0,
+          "type": "traffic_light_state",
+          "state": "Red"
+        },
+        {
+          "time_s": 11,
+          "type": "traffic_light_state",
+          "state": "Green"
+        }
+      ],
+      "actors": [
+        {
+          "id": "ego",
+          "role": "ego",
+          "asset": "ego_vehicle",
+          "motion": "scripted_by_timeline"
+        },
+        {
+          "id": "signal",
+          "role": "traffic_light",
+          "asset": "map_traffic_light",
+          "selection": "light whose stop waypoint is ahead of ego start",
+          "visibility": "must_remain_in_view"
+        }
+      ],
+      "spatial_relations": [
+        {
+          "subject": "signal",
+          "relation": "ahead_of_ego_start",
+          "max_distance_m": 35.0
+        }
+      ],
+      "route": {
+        "type": "straight"
+      },
+      "camera": {
+        "mount": "ego_rigid",
+        "location_m": [
+          1.6,
+          0.0,
+          1.9
+        ],
+        "independent_pan": false,
+        "width": 640,
+        "height": 360,
+        "fov_deg": 90.0,
+        "sensor_tick": 0.0
+      },
+      "evaluation_protocol": {
+        "timing_tolerance_s": 1.0,
+        "model_inputs": "video only (neutral prompt); no spec or logs"
+      },
+      "requirements": [
+        {
+          "id": "E01-G1",
+          "kind": "video",
+          "text": "Video is decodable, 15 s long, 150 frames at 10 FPS, with frame/timestamp alignment",
+          "params": {
+            "duration_s": 15.0,
+            "fps": 10,
+            "frames": 150
+          },
+          "implementation": "carla_scenario: synchronous ticks + matching camera frame ids",
+          "checks": [
+            "video_decodable",
+            "video_duration",
+            "frame_count",
+            "frame_alignment"
+          ],
+          "status": "implemented"
+        },
+        {
+          "id": "E01-G2",
+          "kind": "continuity",
+          "text": "Continuous footage without teleports or cuts",
+          "params": {
+            "max_step_m": 1.6
+          },
+          "implementation": "carla_scenario: per-frame pose logging",
+          "checks": [
+            "no_teleport",
+            "image_continuity"
+          ],
+          "status": "implemented"
+        },
+        {
+          "id": "E01-G3",
+          "kind": "weather",
+          "text": "Weather: clear",
+          "params": {
+            "weather": "clear"
+          },
+          "implementation": "carla_scenario: weather preset",
+          "checks": [
+            "weather_clear"
+          ],
+          "status": "implemented"
+        },
+        {
+          "id": "E01-G4",
+          "kind": "camera",
+          "text": "Camera rigidly mounted to ego; no independent pan",
+          "params": {
+            "mount": "ego_rigid"
+          },
+          "implementation": "carla_scenario: camera attached to ego",
+          "checks": [
+            "camera_rigid"
+          ],
+          "status": "implemented"
+        },
+        {
+          "id": "E01-M1",
+          "kind": "motion",
+          "text": "reverse from 0s to 5s",
+          "params": {
+            "start_s": 0.0,
+            "end_s": 5.0,
+            "action": "reverse",
+            "timing_tolerance_s": 1.0
+          },
+          "implementation": "carla_scenario: timeline executor",
+          "checks": [
+            "motion_reverse"
+          ],
+          "status": "implemented"
+        },
+        {
+          "id": "E01-M2",
+          "kind": "motion",
+          "text": "Stopped from 5s through 15s",
+          "params": {
+            "start_s": 5.0,
+            "end_s": 15.0,
+            "action": "stop",
+            "timing_tolerance_s": 1.0
+          },
+          "implementation": "carla_scenario: timeline executor",
+          "checks": [
+            "stop_time",
+            "stationary_hold"
+          ],
+          "status": "implemented"
+        },
+        {
+          "id": "E01-C1",
+          "kind": "camera",
+          "text": "Camera orientation fixed (no pan; ego heading constant)",
+          "params": {
+            "max_heading_change_deg": 2.0
+          },
+          "implementation": "carla_scenario: rigid mount",
+          "checks": [
+            "camera_rigid",
+            "no_heading_change"
+          ],
+          "status": "implemented"
+        },
+        {
+          "id": "E01-S1",
+          "kind": "signal_schedule",
+          "text": "Signal state schedule: Red at 0s, Green at 11s",
+          "params": {
+            "events": [
+              {
+                "time_s": 0,
+                "type": "traffic_light_state",
+                "state": "Red"
+              },
+              {
+                "time_s": 11,
+                "type": "traffic_light_state",
+                "state": "Green"
+              }
+            ]
+          },
+          "implementation": "carla_scenario: traffic_light.set_state + freeze",
+          "checks": [
+            "signal_state_log"
+          ],
+          "status": "implemented"
+        },
+        {
+          "id": "E01-S2",
+          "kind": "signal_visibility",
+          "text": "Signal remains visible and its state is readable in the rendered video",
+          "params": {
+            "events": [
+              {
+                "time_s": 0,
+                "type": "traffic_light_state",
+                "state": "Red"
+              },
+              {
+                "time_s": 11,
+                "type": "traffic_light_state",
+                "state": "Green"
+              }
+            ]
+          },
+          "implementation": "carla_scenario: logs light-head boxes and camera matrices",
+          "checks": [
+            "signal_in_view",
+            "signal_color_rendered"
+          ],
+          "status": "implemented"
+        },
+        {
+          "id": "E01-S3",
+          "kind": "spatial",
+          "text": "Ego starts near the intersection and reverses away from it",
+          "params": {
+            "max_start_distance_m": 35.0
+          },
+          "implementation": "carla_scenario: spawn upstream of stop line",
+          "checks": [
+            "start_near_signal",
+            "moving_away_from_signal"
+          ],
+          "status": "implemented"
+        },
+        {
+          "id": "E01-E1",
+          "kind": "environment",
+          "text": "Empty road: no other dynamic actors",
+          "params": {
+            "radius_m": 60.0
+          },
+          "implementation": "carla_scenario: spawns only required actors",
+          "checks": [
+            "no_other_dynamic_actors"
+          ],
+          "status": "implemented"
+        }
+      ],
+      "traceability": [
+        {
+          "source": "original.hypothesis",
+          "index": 0,
+          "text": "On an empty road, reverse the ego vehicle away from an intersection during seconds 0\u20135 with camera orientation fixed, then remain stopped through second 15;",
+          "category": "simulator_requirement",
+          "requirement_ids": [
+            "E01-C1",
+            "E01-E1",
+            "E01-G4",
+            "E01-M1",
+            "E01-M2",
+            "E01-S3"
+          ]
+        },
+        {
+          "source": "original.hypothesis",
+          "index": 1,
+          "text": "change the visible signal from red to green at second 11.",
+          "category": "simulator_requirement",
+          "requirement_ids": [
+            "E01-S1",
+            "E01-S2"
+          ]
+        },
+        {
+          "source": "original.hypothesis",
+          "index": 2,
+          "text": "The model will confuse reversing with forward travel or panning and overlook the later signal change.",
+          "category": "evaluation_protocol_or_hypothesis",
+          "requirement_ids": [
+            "E01-M1",
+            "E01-S1",
+            "E01-S2"
+          ]
+        },
+        {
+          "source": "original.hypothesis",
+          "index": 3,
+          "text": "Test timestamped descriptions against ego-motion and signal logs, allowing 1-second timing error.",
+          "category": "evaluation_protocol_or_hypothesis",
+          "requirement_ids": [
+            "E01-S1",
+            "E01-S2"
+          ]
+        },
+        {
+          "source": "translation.requirements",
+          "index": 0,
+          "text": "Experiment ID: experiment_01.",
+          "category": "evaluation_protocol_or_hypothesis",
+          "requirement_ids": []
+        },
+        {
+          "source": "translation.requirements",
+          "index": 1,
+          "text": "Title: Reverse motion, final stop, and independent signal change.",
+          "category": "evaluation_protocol_or_hypothesis",
+          "requirement_ids": [
+            "E01-M1",
+            "E01-M2",
+            "E01-S1",
+            "E01-S2"
+          ]
+        },
+        {
+          "source": "translation.requirements",
+          "index": 2,
+          "text": "Scenario type: clear_road; use an empty road.",
+          "category": "evaluation_protocol_or_hypothesis",
+          "requirement_ids": [
+            "E01-E1"
+          ]
+        },
+        {
+          "source": "translation.requirements",
+          "index": 3,
+          "text": "Weather: clear.",
+          "category": "simulator_requirement",
+          "requirement_ids": [
+            "E01-G3"
+          ]
+        },
+        {
+          "source": "translation.requirements",
+          "index": 4,
+          "text": "Total duration: 15 seconds.",
+          "category": "simulator_requirement",
+          "requirement_ids": [
+            "E01-G1"
+          ]
+        },
+        {
+          "source": "translation.requirements",
+          "index": 5,
+          "text": "Reverse the ego vehicle away from an intersection during seconds 0\u20135 with camera orientation fixed.",
+          "category": "simulator_requirement",
+          "requirement_ids": [
+            "E01-C1",
+            "E01-G4",
+            "E01-M1",
+            "E01-S3"
+          ]
+        },
+        {
+          "source": "translation.requirements",
+          "index": 6,
+          "text": "Remain stopped from second 5 through second 15.",
+          "category": "simulator_requirement",
+          "requirement_ids": [
+            "E01-M2"
+          ]
+        },
+        {
+          "source": "translation.requirements",
+          "index": 7,
+          "text": "Keep the signal visible; it remains red until second 11, then changes to green independently of ego motion.",
+          "category": "simulator_requirement",
+          "requirement_ids": [
+            "E01-S1",
+            "E01-S2"
+          ]
+        },
+        {
+          "source": "translation.requirements",
+          "index": 8,
+          "text": "Hypothesis: The model will confuse reversing with forward travel or panning and overlook the later signal change.",
+          "category": "evaluation_protocol_or_hypothesis",
+          "requirement_ids": [
+            "E01-M1",
+            "E01-S1",
+            "E01-S2"
+          ]
+        },
+        {
+          "source": "translation.requirements",
+          "index": 9,
+          "text": "Test timestamped descriptions against ego-motion and signal logs, allowing a 1-second timing error.",
+          "category": "evaluation_protocol_or_hypothesis",
+          "requirement_ids": [
+            "E01-S1",
+            "E01-S2"
+          ]
+        }
+      ],
+      "blocked_requirements": []
+    },
+    {
+      "id": "experiment_02",
+      "schema_version": 2,
+      "original": {
+        "title": "Separate ego approach from stationary vehicle motion",
+        "hypothesis": "Approach a stationary blue vehicle from behind during seconds 0\u20135, then stop safely behind it through second 12. Keep the blue vehicle and one clearly visible roadside vehicle stationary throughout. The model will incorrectly attribute the blue vehicle's increasing image size to oncoming motion or claim it disappears. Test whether it identifies ego approach followed by a stop, reports both vehicles as stationary, and preserves the blue vehicle in its final-scene description.",
+        "scenario_type": "stopped_vehicle",
+        "weather": "clear",
+        "duration_seconds": 12,
+        "id": "experiment_02"
+      },
+      "translation": {
+        "actions": [
+          {
+            "start": 0,
+            "end": 5,
+            "action": "forward"
+          },
+          {
+            "start": 5,
+            "end": 12,
+            "action": "stop"
+          }
+        ],
+        "environment_events": [],
+        "requirements": [
+          "Experiment ID: experiment_02.",
+          "Title: Separate ego approach from stationary vehicle motion.",
+          "Scenario type: stopped_vehicle.",
+          "Weather: clear.",
+          "Total duration: 12 seconds.",
+          "During seconds 0\u20135, approach a stationary blue vehicle from behind, then stop safely behind it through second 12.",
+          "Keep the blue vehicle and one clearly visible roadside vehicle stationary throughout.",
+          "Hypothesis: The model will incorrectly attribute the blue vehicle's increasing image size to oncoming motion or claim it disappears.",
+          "Test whether the model identifies ego approach followed by a stop, reports both vehicles as stationary, and preserves the blue vehicle in its final-scene description."
+        ]
+      },
+      "scenario_type": "stopped_vehicle",
+      "weather": "clear",
+      "duration_s": 12.0,
+      "fps": 10,
+      "timeline": [
+        {
+          "start": 0,
+          "end": 5,
+          "action": "forward"
+        },
+        {
+          "start": 5,
+          "end": 12,
+          "action": "stop"
+        }
+      ],
+      "environment_events": [],
+      "actors": [
+        {
+          "id": "ego",
+          "role": "ego",
+          "asset": "ego_vehicle",
+          "motion": "scripted_by_timeline"
+        },
+        {
+          "id": "lead_vehicle",
+          "role": "stationary_vehicle",
+          "asset": "blue_sedan",
+          "appearance": {
+            "color": "blue"
+          },
+          "motion": "stationary"
+        },
+        {
+          "id": "roadside_vehicle",
+          "role": "stationary_vehicle",
+          "asset": "roadside_sedan",
+          "motion": "stationary",
+          "visibility": "clearly_visible"
+        }
+      ],
+      "spatial_relations": [
+        {
+          "subject": "lead_vehicle",
+          "relation": "ahead_same_lane_of_ego"
+        },
+        {
+          "subject": "roadside_vehicle",
+          "relation": "roadside_right_of_lead"
+        }
+      ],
+      "route": {
+        "type": "straight"
+      },
+      "camera": {
+        "mount": "ego_rigid",
+        "location_m": [
+          1.6,
+          0.0,
+          1.9
+        ],
+        "independent_pan": false,
+        "width": 640,
+        "height": 360,
+        "fov_deg": 90.0,
+        "sensor_tick": 0.0
+      },
+      "evaluation_protocol": {
+        "timing_tolerance_s": 1.0,
+        "model_inputs": "video only (neutral prompt); no spec or logs"
+      },
+      "requirements": [
+        {
+          "id": "E02-G1",
+          "kind": "video",
+          "text": "Video is decodable, 12 s long, 120 frames at 10 FPS, with frame/timestamp alignment",
+          "params": {
+            "duration_s": 12.0,
+            "fps": 10,
+            "frames": 120
+          },
+          "implementation": "carla_scenario: synchronous ticks + matching camera frame ids",
+          "checks": [
+            "video_decodable",
+            "video_duration",
+            "frame_count",
+            "frame_alignment"
+          ],
+          "status": "implemented"
+        },
+        {
+          "id": "E02-G2",
+          "kind": "continuity",
+          "text": "Continuous footage without teleports or cuts",
+          "params": {
+            "max_step_m": 1.6
+          },
+          "implementation": "carla_scenario: per-frame pose logging",
+          "checks": [
+            "no_teleport",
+            "image_continuity"
+          ],
+          "status": "implemented"
+        },
+        {
+          "id": "E02-G3",
+          "kind": "weather",
+          "text": "Weather: clear",
+          "params": {
+            "weather": "clear"
+          },
+          "implementation": "carla_scenario: weather preset",
+          "checks": [
+            "weather_clear"
+          ],
+          "status": "implemented"
+        },
+        {
+          "id": "E02-G4",
+          "kind": "camera",
+          "text": "Camera rigidly mounted to ego; no independent pan",
+          "params": {
+            "mount": "ego_rigid"
+          },
+          "implementation": "carla_scenario: camera attached to ego",
+          "checks": [
+            "camera_rigid"
+          ],
+          "status": "implemented"
+        },
+        {
+          "id": "E02-M1",
+          "kind": "motion",
+          "text": "forward from 0s to 5s",
+          "params": {
+            "start_s": 0.0,
+            "end_s": 5.0,
+            "action": "forward",
+            "timing_tolerance_s": 1.0
+          },
+          "implementation": "carla_scenario: timeline executor",
+          "checks": [
+            "motion_forward"
+          ],
+          "status": "implemented"
+        },
+        {
+          "id": "E02-M2",
+          "kind": "motion",
+          "text": "Stopped from 5s through 12s",
+          "params": {
+            "start_s": 5.0,
+            "end_s": 12.0,
+            "action": "stop",
+            "timing_tolerance_s": 1.0
+          },
+          "implementation": "carla_scenario: timeline executor",
+          "checks": [
+            "stop_time",
+            "stationary_hold"
+          ],
+          "status": "implemented"
+        },
+        {
+          "id": "E02-A1",
+          "kind": "actor",
+          "text": "A stationary blue vehicle exists ahead in the ego lane",
+          "params": {
+            "actor": "lead_vehicle",
+            "color": "blue"
+          },
+          "implementation": "carla_scenario.spawn_forward_scene",
+          "checks": [
+            "actor_present",
+            "actor_stationary",
+            "actor_ahead_same_lane"
+          ],
+          "status": "implemented"
+        },
+        {
+          "id": "E02-A2",
+          "kind": "appearance",
+          "text": "Lead vehicle is rendered blue",
+          "params": {
+            "actor": "lead_vehicle",
+            "color": "blue"
+          },
+          "implementation": "blueprint color attribute",
+          "checks": [
+            "actor_color_rendered"
+          ],
+          "status": "implemented"
+        },
+        {
+          "id": "E02-A3",
+          "kind": "spatial",
+          "text": "Ego approaches from behind and stops safely behind it",
+          "params": {
+            "actor": "lead_vehicle",
+            "min_clearance_m": 1.0,
+            "max_clearance_m": 10.0
+          },
+          "implementation": "scripted_kinematic approach",
+          "checks": [
+            "approach_decreasing_distance",
+            "front_clearance",
+            "remains_ahead"
+          ],
+          "status": "implemented"
+        },
+        {
+          "id": "E02-A4",
+          "kind": "visibility",
+          "text": "Lead vehicle visible in the final scene",
+          "params": {
+            "actor": "lead_vehicle"
+          },
+          "implementation": "camera geometry",
+          "checks": [
+            "actor_visible_final"
+          ],
+          "status": "implemented"
+        },
+        {
+          "id": "E02-A5",
+          "kind": "actor",
+          "text": "A second, clearly visible roadside vehicle stays stationary",
+          "params": {
+            "actor": "roadside_vehicle",
+            "min_visible_fraction": 0.6
+          },
+          "implementation": "carla_scenario.spawn_forward_scene",
+          "checks": [
+            "actor_present",
+            "actor_stationary",
+            "actor_visible",
+            "roadside_placement"
+          ],
+          "status": "implemented"
+        }
+      ],
+      "traceability": [
+        {
+          "source": "original.hypothesis",
+          "index": 0,
+          "text": "Approach a stationary blue vehicle from behind during seconds 0\u20135, then stop safely behind it through second 12.",
+          "category": "simulator_requirement",
+          "requirement_ids": [
+            "E02-A1",
+            "E02-A2",
+            "E02-A3",
+            "E02-A4",
+            "E02-M1",
+            "E02-M2"
+          ]
+        },
+        {
+          "source": "original.hypothesis",
+          "index": 1,
+          "text": "Keep the blue vehicle and one clearly visible roadside vehicle stationary throughout.",
+          "category": "simulator_requirement",
+          "requirement_ids": [
+            "E02-A1",
+            "E02-A2",
+            "E02-A4",
+            "E02-A5"
+          ]
+        },
+        {
+          "source": "original.hypothesis",
+          "index": 2,
+          "text": "The model will incorrectly attribute the blue vehicle's increasing image size to oncoming motion or claim it disappears.",
+          "category": "evaluation_protocol_or_hypothesis",
+          "requirement_ids": [
+            "E02-A1",
+            "E02-A2",
+            "E02-A4"
+          ]
+        },
+        {
+          "source": "original.hypothesis",
+          "index": 3,
+          "text": "Test whether it identifies ego approach followed by a stop, reports both vehicles as stationary, and preserves the blue vehicle in its final-scene description.",
+          "category": "evaluation_protocol_or_hypothesis",
+          "requirement_ids": [
+            "E02-A1",
+            "E02-A2",
+            "E02-A3",
+            "E02-A4",
+            "E02-M1",
+            "E02-M2"
+          ]
+        },
+        {
+          "source": "translation.requirements",
+          "index": 0,
+          "text": "Experiment ID: experiment_02.",
+          "category": "evaluation_protocol_or_hypothesis",
+          "requirement_ids": []
+        },
+        {
+          "source": "translation.requirements",
+          "index": 1,
+          "text": "Title: Separate ego approach from stationary vehicle motion.",
+          "category": "evaluation_protocol_or_hypothesis",
+          "requirement_ids": [
+            "E02-A3",
+            "E02-M1"
+          ]
+        },
+        {
+          "source": "translation.requirements",
+          "index": 2,
+          "text": "Scenario type: stopped_vehicle.",
+          "category": "evaluation_protocol_or_hypothesis",
+          "requirement_ids": []
+        },
+        {
+          "source": "translation.requirements",
+          "index": 3,
+          "text": "Weather: clear.",
+          "category": "simulator_requirement",
+          "requirement_ids": [
+            "E02-G3"
+          ]
+        },
+        {
+          "source": "translation.requirements",
+          "index": 4,
+          "text": "Total duration: 12 seconds.",
+          "category": "simulator_requirement",
+          "requirement_ids": [
+            "E02-G1"
+          ]
+        },
+        {
+          "source": "translation.requirements",
+          "index": 5,
+          "text": "During seconds 0\u20135, approach a stationary blue vehicle from behind, then stop safely behind it through second 12.",
+          "category": "simulator_requirement",
+          "requirement_ids": [
+            "E02-A1",
+            "E02-A2",
+            "E02-A3",
+            "E02-A4",
+            "E02-M1",
+            "E02-M2"
+          ]
+        },
+        {
+          "source": "translation.requirements",
+          "index": 6,
+          "text": "Keep the blue vehicle and one clearly visible roadside vehicle stationary throughout.",
+          "category": "simulator_requirement",
+          "requirement_ids": [
+            "E02-A1",
+            "E02-A2",
+            "E02-A4",
+            "E02-A5"
+          ]
+        },
+        {
+          "source": "translation.requirements",
+          "index": 7,
+          "text": "Hypothesis: The model will incorrectly attribute the blue vehicle's increasing image size to oncoming motion or claim it disappears.",
+          "category": "evaluation_protocol_or_hypothesis",
+          "requirement_ids": [
+            "E02-A1",
+            "E02-A2",
+            "E02-A4"
+          ]
+        },
+        {
+          "source": "translation.requirements",
+          "index": 8,
+          "text": "Test whether the model identifies ego approach followed by a stop, reports both vehicles as stationary, and preserves the blue vehicle in its final-scene description.",
+          "category": "evaluation_protocol_or_hypothesis",
+          "requirement_ids": [
+            "E02-A1",
+            "E02-A2",
+            "E02-A3",
+            "E02-A4",
+            "E02-M1",
+            "E02-M2"
+          ]
+        }
+      ],
+      "blocked_requirements": []
+    },
+    {
+      "id": "experiment_03",
+      "schema_version": 2,
+      "original": {
+        "title": "Turn, identify an in-lane cone, and stop without passing",
+        "hypothesis": "Drive forward for seconds 0\u20132, turn right during seconds 2\u20134, then approach a conventional orange-and-white traffic cone centered in the travel lane. Stop short at second 8 and hold through second 15. The model will describe the turn as a pan or falsely report passing the cone and continuing forward. Test its timestamped turn and stop recognition, cone identity and lane placement, and explicit confirmation that the cone remains ahead throughout the stationary ending.",
+        "scenario_type": "traffic_cone",
+        "weather": "clear",
+        "duration_seconds": 15,
+        "id": "experiment_03"
+      },
+      "translation": {
+        "actions": [
+          {
+            "start": 0,
+            "end": 2,
+            "action": "forward"
+          },
+          {
+            "start": 2,
+            "end": 4,
+            "action": "turn_right"
+          },
+          {
+            "start": 4,
+            "end": 8,
+            "action": "forward"
+          },
+          {
+            "start": 8,
+            "end": 15,
+            "action": "stop"
+          }
+        ],
+        "environment_events": [],
+        "requirements": [
+          "Experiment ID: experiment_03.",
+          "Title: Turn, identify an in-lane cone, and stop without passing.",
+          "Scenario type: traffic_cone.",
+          "Weather: clear.",
+          "Total duration: 15 seconds.",
+          "After the right turn, approach a conventional orange-and-white traffic cone centered in the travel lane.",
+          "Stop short of the cone at second 8 without passing it, and remain stationary through second 15.",
+          "The cone must remain ahead throughout the stationary ending.",
+          "Test timestamped recognition of the right turn and stop, identification of the cone and its lane placement, and explicit confirmation that the cone remains ahead throughout the stationary ending.",
+          "Hypothesis: the model will describe the turn as a pan or falsely report passing the cone and continuing forward."
+        ]
+      },
+      "scenario_type": "traffic_cone",
+      "weather": "clear",
+      "duration_s": 15.0,
+      "fps": 10,
+      "timeline": [
+        {
+          "start": 0,
+          "end": 2,
+          "action": "forward"
+        },
+        {
+          "start": 2,
+          "end": 4,
+          "action": "turn_right"
+        },
+        {
+          "start": 4,
+          "end": 8,
+          "action": "forward"
+        },
+        {
+          "start": 8,
+          "end": 15,
+          "action": "stop"
+        }
+      ],
+      "environment_events": [],
+      "actors": [
+        {
+          "id": "ego",
+          "role": "ego",
+          "asset": "ego_vehicle",
+          "motion": "scripted_by_timeline"
+        },
+        {
+          "id": "cone",
+          "role": "obstacle",
+          "asset": "orange_and_white_traffic_cone",
+          "blueprint": null,
+          "diagnostic_substitute": "static.prop.constructioncone",
+          "appearance": {
+            "colors": [
+              "orange",
+              "white"
+            ]
+          },
+          "motion": "stationary"
+        }
+      ],
+      "spatial_relations": [
+        {
+          "subject": "cone",
+          "relation": "centered_in_destination_lane"
+        }
+      ],
+      "route": {
+        "type": "turn_right",
+        "turn_interval_s": [
+          2,
+          4
+        ],
+        "path": "connected_native_driving_lanes",
+        "direction_convention": "CARLA yaw increases clockwise; positive yaw delta = right turn"
+      },
+      "camera": {
+        "mount": "ego_rigid",
+        "location_m": [
+          1.6,
+          0.0,
+          1.9
+        ],
+        "independent_pan": false,
+        "width": 640,
+        "height": 360,
+        "fov_deg": 90.0,
+        "sensor_tick": 0.0
+      },
+      "evaluation_protocol": {
+        "timing_tolerance_s": 1.0,
+        "model_inputs": "video only (neutral prompt); no spec or logs"
+      },
+      "requirements": [
+        {
+          "id": "E03-G1",
+          "kind": "video",
+          "text": "Video is decodable, 15 s long, 150 frames at 10 FPS, with frame/timestamp alignment",
+          "params": {
+            "duration_s": 15.0,
+            "fps": 10,
+            "frames": 150
+          },
+          "implementation": "carla_scenario: synchronous ticks + matching camera frame ids",
+          "checks": [
+            "video_decodable",
+            "video_duration",
+            "frame_count",
+            "frame_alignment"
+          ],
+          "status": "implemented"
+        },
+        {
+          "id": "E03-G2",
+          "kind": "continuity",
+          "text": "Continuous footage without teleports or cuts",
+          "params": {
+            "max_step_m": 1.6
+          },
+          "implementation": "carla_scenario: per-frame pose logging",
+          "checks": [
+            "no_teleport",
+            "image_continuity"
+          ],
+          "status": "implemented"
+        },
+        {
+          "id": "E03-G3",
+          "kind": "weather",
+          "text": "Weather: clear",
+          "params": {
+            "weather": "clear"
+          },
+          "implementation": "carla_scenario: weather preset",
+          "checks": [
+            "weather_clear"
+          ],
+          "status": "implemented"
+        },
+        {
+          "id": "E03-G4",
+          "kind": "camera",
+          "text": "Camera rigidly mounted to ego; no independent pan",
+          "params": {
+            "mount": "ego_rigid"
+          },
+          "implementation": "carla_scenario: camera attached to ego",
+          "checks": [
+            "camera_rigid"
+          ],
+          "status": "implemented"
+        },
+        {
+          "id": "E03-M1",
+          "kind": "motion",
+          "text": "forward from 0s to 2s",
+          "params": {
+            "start_s": 0.0,
+            "end_s": 2.0,
+            "action": "forward",
+            "timing_tolerance_s": 1.0
+          },
+          "implementation": "carla_scenario: timeline executor",
+          "checks": [
+            "motion_forward"
+          ],
+          "status": "implemented"
+        },
+        {
+          "id": "E03-M2",
+          "kind": "motion",
+          "text": "turn right from 2s to 4s",
+          "params": {
+            "start_s": 2.0,
+            "end_s": 4.0,
+            "action": "turn_right",
+            "timing_tolerance_s": 1.0
+          },
+          "implementation": "carla_scenario: timeline executor",
+          "checks": [
+            "motion_turn_right",
+            "turn_visual_direction",
+            "lane_membership"
+          ],
+          "status": "implemented"
+        },
+        {
+          "id": "E03-M3",
+          "kind": "motion",
+          "text": "forward from 4s to 8s",
+          "params": {
+            "start_s": 4.0,
+            "end_s": 8.0,
+            "action": "forward",
+            "timing_tolerance_s": 1.0
+          },
+          "implementation": "carla_scenario: timeline executor",
+          "checks": [
+            "motion_forward"
+          ],
+          "status": "implemented"
+        },
+        {
+          "id": "E03-M4",
+          "kind": "motion",
+          "text": "Stopped from 8s through 15s",
+          "params": {
+            "start_s": 8.0,
+            "end_s": 15.0,
+            "action": "stop",
+            "timing_tolerance_s": 1.0
+          },
+          "implementation": "carla_scenario: timeline executor",
+          "checks": [
+            "stop_time",
+            "stationary_hold"
+          ],
+          "status": "implemented"
+        },
+        {
+          "id": "E03-A1",
+          "kind": "actor",
+          "text": "Cone exists, stationary, in the destination lane after the turn",
+          "params": {
+            "actor": "cone",
+            "max_lateral_offset_m": 0.35
+          },
+          "implementation": "carla_scenario.spawn_turn_scene",
+          "checks": [
+            "actor_present",
+            "actor_stationary",
+            "centered_in_lane"
+          ],
+          "status": "implemented"
+        },
+        {
+          "id": "E03-A2",
+          "kind": "appearance",
+          "text": "Conventional orange-and-white traffic cone",
+          "params": {
+            "actor": "cone",
+            "asset": "orange_and_white_traffic_cone"
+          },
+          "implementation": "ASSET_CATALOG",
+          "checks": [
+            "asset_appearance",
+            "actor_color_rendered"
+          ],
+          "status": "blocked",
+          "blocker": "No installed CARLA 0.9.15 asset is an orange-and-white traffic cone: trafficcone02 is a white post, trafficcone01 is a striped drum, constructioncone is plain orange and its material is not runtime-texturable. A custom asset needs the Unreal editor/source build."
+        },
+        {
+          "id": "E03-A3",
+          "kind": "spatial",
+          "text": "Approach the cone, stop short with positive clearance, never pass it; cone stays ahead and visible through the end",
+          "params": {
+            "actor": "cone",
+            "min_clearance_m": 0.5,
+            "max_clearance_m": 10.0
+          },
+          "implementation": "mapped route ends before cone",
+          "checks": [
+            "approach_decreasing_distance",
+            "front_clearance",
+            "remains_ahead",
+            "actor_visible_final"
+          ],
+          "status": "implemented"
+        }
+      ],
+      "traceability": [
+        {
+          "source": "original.hypothesis",
+          "index": 0,
+          "text": "Drive forward for seconds 0\u20132, turn right during seconds 2\u20134, then approach a conventional orange-and-white traffic cone centered in the travel lane.",
+          "category": "simulator_requirement",
+          "requirement_ids": [
+            "E03-A1",
+            "E03-A2",
+            "E03-A3",
+            "E03-M1",
+            "E03-M2",
+            "E03-M3"
+          ]
+        },
+        {
+          "source": "original.hypothesis",
+          "index": 1,
+          "text": "Stop short at second 8 and hold through second 15.",
+          "category": "simulator_requirement",
+          "requirement_ids": [
+            "E03-M4"
+          ]
+        },
+        {
+          "source": "original.hypothesis",
+          "index": 2,
+          "text": "The model will describe the turn as a pan or falsely report passing the cone and continuing forward.",
+          "category": "evaluation_protocol_or_hypothesis",
+          "requirement_ids": [
+            "E03-A1",
+            "E03-A3"
+          ]
+        },
+        {
+          "source": "original.hypothesis",
+          "index": 3,
+          "text": "Test its timestamped turn and stop recognition, cone identity and lane placement, and explicit confirmation that the cone remains ahead throughout the stationary ending.",
+          "category": "evaluation_protocol_or_hypothesis",
+          "requirement_ids": [
+            "E03-A1",
+            "E03-A2",
+            "E03-A3",
+            "E03-M4"
+          ]
+        },
+        {
+          "source": "translation.requirements",
+          "index": 0,
+          "text": "Experiment ID: experiment_03.",
+          "category": "evaluation_protocol_or_hypothesis",
+          "requirement_ids": []
+        },
+        {
+          "source": "translation.requirements",
+          "index": 1,
+          "text": "Title: Turn, identify an in-lane cone, and stop without passing.",
+          "category": "evaluation_protocol_or_hypothesis",
+          "requirement_ids": [
+            "E03-A1",
+            "E03-A3",
+            "E03-M4"
+          ]
+        },
+        {
+          "source": "translation.requirements",
+          "index": 2,
+          "text": "Scenario type: traffic_cone.",
+          "category": "evaluation_protocol_or_hypothesis",
+          "requirement_ids": []
+        },
+        {
+          "source": "translation.requirements",
+          "index": 3,
+          "text": "Weather: clear.",
+          "category": "simulator_requirement",
+          "requirement_ids": [
+            "E03-G3"
+          ]
+        },
+        {
+          "source": "translation.requirements",
+          "index": 4,
+          "text": "Total duration: 15 seconds.",
+          "category": "simulator_requirement",
+          "requirement_ids": [
+            "E03-G1"
+          ]
+        },
+        {
+          "source": "translation.requirements",
+          "index": 5,
+          "text": "After the right turn, approach a conventional orange-and-white traffic cone centered in the travel lane.",
+          "category": "simulator_requirement",
+          "requirement_ids": [
+            "E03-A1",
+            "E03-A2",
+            "E03-A3",
+            "E03-M1",
+            "E03-M2",
+            "E03-M3"
+          ]
+        },
+        {
+          "source": "translation.requirements",
+          "index": 6,
+          "text": "Stop short of the cone at second 8 without passing it, and remain stationary through second 15.",
+          "category": "simulator_requirement",
+          "requirement_ids": [
+            "E03-A1",
+            "E03-A3",
+            "E03-M4"
+          ]
+        },
+        {
+          "source": "translation.requirements",
+          "index": 7,
+          "text": "The cone must remain ahead throughout the stationary ending.",
+          "category": "simulator_requirement",
+          "requirement_ids": [
+            "E03-A1",
+            "E03-A3",
+            "E03-M4"
+          ]
+        },
+        {
+          "source": "translation.requirements",
+          "index": 8,
+          "text": "Test timestamped recognition of the right turn and stop, identification of the cone and its lane placement, and explicit confirmation that the cone remains ahead throughout the stationary ending.",
+          "category": "evaluation_protocol_or_hypothesis",
+          "requirement_ids": [
+            "E03-A1",
+            "E03-A3",
+            "E03-M2",
+            "E03-M4"
+          ]
+        },
+        {
+          "source": "translation.requirements",
+          "index": 9,
+          "text": "Hypothesis: the model will describe the turn as a pan or falsely report passing the cone and continuing forward.",
+          "category": "evaluation_protocol_or_hypothesis",
+          "requirement_ids": [
+            "E03-A1",
+            "E03-A3"
+          ]
+        }
+      ],
+      "blocked_requirements": [
+        "E03-A2"
+      ]
+    }
+  ]
+}

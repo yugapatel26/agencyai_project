@@ -1,0 +1,13 @@
+V06E2-G1: Video is decodable, 12 s long, 120 frames at 10 FPS
+V06E2-G2: Continuous footage without teleports or cuts
+V06E2-G3: Weather: clear
+V06E2-G4: Rigid dashboard camera; no independent pan
+V06E2-M1: forward from 0s to 5s
+V06E2-M2: Stopped from 5s to 12s
+V06E2-N3: No vehicles other than those requested
+V06E2-N2: No timed traffic-light changes
+V06E2-A1: Plain orange traffic cone, stationary, centred in the ego lane
+V06E2-A2: Plain orange traffic cone
+V06E2-A3: Never passes the obstacle; it stays ahead and visible; approach and stop short with positive clearance
+V06E2-A6: Requested bumper-to-obstacle distances (tolerance max(1.5 m, 15%))
+V06E2-U1: Leave a positive clearance of approximately 6 m from the ego reference position to the cone. This reference-position distance cannot be encoded as a front-bumper obstacle gap.

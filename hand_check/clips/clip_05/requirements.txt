@@ -1,0 +1,13 @@
+V02E1F2-G1: Video is decodable, 12 s long, 120 frames at 10 FPS
+V02E1F2-G2: Continuous footage without teleports or cuts
+V02E1F2-G3: Weather: clear
+V02E1F2-G4: Rigid dashboard camera; no independent pan
+V02E1F2-M1: forward from 0s to 4s
+V02E1F2-M2: Stopped from 4s to 6s
+V02E1F2-M3: reverse from 6s to 9s
+V02E1F2-M4: Stopped from 9s to 12s
+V02E1F2-N3: No vehicles other than those requested
+V02E1F2-N2: No timed traffic-light changes
+V02E1F2-A1: Plain orange traffic cone, stationary, centred in the ego lane
+V02E1F2-A2: Plain orange traffic cone
+V02E1F2-A3: Never passes the obstacle; it stays ahead and visible; approach and stop short with positive clearance

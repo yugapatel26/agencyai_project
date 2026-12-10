@@ -1,0 +1,590 @@
+{
+  "experiment_id": "v07_e1_f4",
+  "sim_dir": "/home/yuga/generative_simulator/runs/internvl_round2/sim/v07_e1_f4/attempt_1",
+  "validator_sha256": "8ca3fd3922185ee254a28fdc0127b601c387d9c8e92bd71fa7ceb39669187ce3",
+  "verdict": "NEEDS_REVIEW",
+  "eligible_for_model_evaluation": false,
+  "provenance": {
+    "script": "/home/yuga/generative_simulator/automation/carla_scenario.py",
+    "script_sha256": "f8a75efeaa8ec3803fb2bec633dfd1b4fbf9279444e01f3af0e35efe8eaf34d7",
+    "spec_sha256": "78fd74a1773e972a3d224713076413f1450babbcae5fb685ef13a568f567178e",
+    "map": "Carla/Maps/Town10HD_Opt",
+    "carla_server_version": "0.9.15",
+    "started_utc": "2026-11-19T01:57:01Z",
+    "ended_utc": "2026-11-19T01:57:13Z",
+    "outputs": {
+      "video.mp4": {
+        "path": "/home/yuga/generative_simulator/runs/internvl_round2/sim/v07_e1_f4/attempt_1/video.mp4",
+        "bytes": 1538286,
+        "sha256": "771e6703d5b076c9d2f6b0a7bc25e0e68df48d5f241105bd4bc5a22fdb1bcbc8"
+      },
+      "events.json": {
+        "path": "/home/yuga/generative_simulator/runs/internvl_round2/sim/v07_e1_f4/attempt_1/events.json",
+        "bytes": 109556,
+        "sha256": "4d49f1ea641b9c73269b41ad6bc7c3aff1816ba821dd64399d4c0b0df7a98f04"
+      },
+      "route.json": {
+        "path": "/home/yuga/generative_simulator/runs/internvl_round2/sim/v07_e1_f4/attempt_1/route.json",
+        "bytes": 17886,
+        "sha256": "ffa3e7afbb8e7ee74b37bb370d2bae440a999f5d8a9e782fe9f5854fbd26fd84"
+      }
+    }
+  },
+  "video": {
+    "path": "/home/yuga/generative_simulator/runs/internvl_round2/sim/v07_e1_f4/attempt_1/video.mp4",
+    "sha256": "771e6703d5b076c9d2f6b0a7bc25e0e68df48d5f241105bd4bc5a22fdb1bcbc8",
+    "ffprobe": {
+      "duration_s": 13.0,
+      "frames": 130,
+      "width": 640,
+      "height": 360,
+      "r_frame_rate": "10/1"
+    }
+  },
+  "motion_mode": "scripted_kinematic",
+  "runner_notes": [],
+  "requirements": [
+    {
+      "requirement_id": "V07E1F4-G1",
+      "text": "Video is decodable, 13 s long, 130 frames at 10 FPS",
+      "status": "PASS",
+      "checks": [
+        "video_decodable:PASS",
+        "video_duration:PASS",
+        "frame_count:PASS",
+        "frame_alignment:PASS"
+      ]
+    },
+    {
+      "requirement_id": "V07E1F4-G2",
+      "text": "Continuous footage without teleports or cuts",
+      "status": "PASS",
+      "checks": [
+        "no_teleport:PASS",
+        "image_continuity:PASS"
+      ]
+    },
+    {
+      "requirement_id": "V07E1F4-G3",
+      "text": "Weather: night",
+      "status": "PASS",
+      "checks": [
+        "weather_night:PASS"
+      ]
+    },
+    {
+      "requirement_id": "V07E1F4-G4",
+      "text": "Rigid dashboard camera; no independent pan",
+      "status": "PASS",
+      "checks": [
+        "camera_rigid:PASS"
+      ]
+    },
+    {
+      "requirement_id": "V07E1F4-M1",
+      "text": "forward from 0s to 3s",
+      "status": "PASS",
+      "checks": [
+        "motion_forward:PASS"
+      ]
+    },
+    {
+      "requirement_id": "V07E1F4-M2",
+      "text": "Stopped from 3s to 10s",
+      "status": "PASS",
+      "checks": [
+        "stop_time:PASS",
+        "stationary_hold:PASS"
+      ]
+    },
+    {
+      "requirement_id": "V07E1F4-M3",
+      "text": "forward from 10s to 13s",
+      "status": "PASS",
+      "checks": [
+        "motion_forward:PASS"
+      ]
+    },
+    {
+      "requirement_id": "V07E1F4-S1",
+      "text": "Signal schedule: Red at 0s, Green at 5s, Red at 8s",
+      "status": "PASS",
+      "checks": [
+        "signal_state_log:PASS"
+      ]
+    },
+    {
+      "requirement_id": "V07E1F4-S2",
+      "text": "Signal visible and its state readable in the video",
+      "status": "NEEDS_REVIEW",
+      "checks": [
+        "signal_in_view:NEEDS_REVIEW",
+        "signal_color_rendered:NEEDS_REVIEW"
+      ]
+    },
+    {
+      "requirement_id": "V07E1F4-N1",
+      "text": "No obstacles or other road users",
+      "status": "PASS",
+      "checks": [
+        "no_spawned_obstacles:PASS",
+        "no_other_dynamic_actors:PASS",
+        "level_vehicles_hidden:PASS"
+      ]
+    }
+  ],
+  "reviews_applied": [],
+  "checks": [
+    {
+      "requirement_id": "V07E1F4-G1",
+      "check": "video_decodable",
+      "status": "PASS",
+      "evidence_source": "rendered",
+      "evidence": {
+        "decoded_frames": 130,
+        "logged_frames": 130,
+        "ffprobe": {
+          "duration_s": 13.0,
+          "frames": 130,
+          "width": 640,
+          "height": 360,
+          "r_frame_rate": "10/1"
+        }
+      }
+    },
+    {
+      "requirement_id": "V07E1F4-G1",
+      "check": "video_duration",
+      "status": "PASS",
+      "evidence_source": "rendered",
+      "evidence": {
+        "duration_s": 13.0,
+        "expected_s": 13.0
+      }
+    },
+    {
+      "requirement_id": "V07E1F4-G1",
+      "check": "frame_count",
+      "status": "PASS",
+      "evidence_source": "rendered",
+      "evidence": {
+        "ffprobe_frames": 130,
+        "logged_frames": 130,
+        "expected": 130
+      }
+    },
+    {
+      "requirement_id": "V07E1F4-G1",
+      "check": "frame_alignment",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "violations": [],
+        "timing_model": "video frame k (0-based) is encoded at presentation time k/FPS.\n    The command/pose for time t_k = k/FPS is applied BEFORE world.tick(); the\n    image returned for that tick shows the state after the tick. Kinematic poses\n    are therefore shown exactly at t_k. Physics commands become visible after one\n    simulation step (1/FPS), well inside the 1-second evaluation tolerance."
+      }
+    },
+    {
+      "requirement_id": "V07E1F4-G2",
+      "check": "no_teleport",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "max_ego_step_m": 0.5,
+        "max_camera_step_m": 0.5,
+        "limit_m": 1.6
+      }
+    },
+    {
+      "requirement_id": "V07E1F4-G2",
+      "check": "image_continuity",
+      "status": "PASS",
+      "evidence_source": "rendered",
+      "evidence": {
+        "max_mean_abs_diff": 6.07,
+        "at_frame": 7,
+        "median_diff": 1.02,
+        "thresholds": {
+          "review": 35,
+          "fail": 60
+        }
+      }
+    },
+    {
+      "requirement_id": "V07E1F4-G3",
+      "check": "weather_night",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "cloudiness": 5.0,
+        "precipitation": 0.0,
+        "precipitation_deposits": 0.0,
+        "fog_density": 60.0,
+        "sun_altitude_angle": -90.0,
+        "wetness": 0.0
+      }
+    },
+    {
+      "requirement_id": "V07E1F4-G4",
+      "check": "camera_rigid",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "camera_offset_in_ego_frame_m": [
+          1.6,
+          -0.0,
+          1.9
+        ],
+        "spread_lon_lat_z_m_yaw_deg": [
+          0.0001,
+          0.0001,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "requirement_id": "V07E1F4-M1",
+      "check": "motion_forward",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "interval_s": [
+          0.0,
+          3.0
+        ],
+        "frames": 29,
+        "fraction_in_direction": 1.0,
+        "frames_opposite": 0,
+        "displacement_along_heading_m": 9.987,
+        "speed_source": "snapshot transform differences",
+        "motion_mode": "scripted_kinematic"
+      }
+    },
+    {
+      "requirement_id": "V07E1F4-M2",
+      "check": "stop_time",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "requested_stop_s": 3.0,
+        "measured_stop_s": 3.1,
+        "tolerance_s": 1.0,
+        "threshold_mps": 0.1
+      }
+    },
+    {
+      "requirement_id": "V07E1F4-M2",
+      "check": "stationary_hold",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "window_s": [
+          4.0,
+          10.0
+        ],
+        "max_displacement_m": 0.0,
+        "max_speed_mps": 0.0
+      }
+    },
+    {
+      "requirement_id": "V07E1F4-M3",
+      "check": "motion_forward",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "interval_s": [
+          10.0,
+          13.0
+        ],
+        "frames": 29,
+        "fraction_in_direction": 1.0,
+        "frames_opposite": 0,
+        "displacement_along_heading_m": 9.5,
+        "speed_source": "snapshot transform differences",
+        "motion_mode": "scripted_kinematic"
+      }
+    },
+    {
+      "requirement_id": "V07E1F4-S1",
+      "check": "signal_state_log",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "measured_transitions": [
+          {
+            "state": "Green",
+            "scheduled_s": 5,
+            "first_logged_s": 5.0,
+            "lag_s": 0.0
+          },
+          {
+            "state": "Red",
+            "scheduled_s": 8,
+            "first_logged_s": 8.0,
+            "lag_s": 0.0
+          }
+        ],
+        "allowed_application_lag_s": 0.2,
+        "mismatches_outside_lag": [],
+        "executed": [
+          {
+            "video_time_s": 0.0,
+            "state": "Red",
+            "traffic_light_id": 11,
+            "applied": "before warmup (state frozen)"
+          },
+          {
+            "video_time_s": 5.0,
+            "state": "Green",
+            "traffic_light_id": 11,
+            "applied": "before tick of frame 50"
+          },
+          {
+            "video_time_s": 8.0,
+            "state": "Red",
+            "traffic_light_id": 11,
+            "applied": "before tick of frame 80"
+          }
+        ],
+        "note": "Simulator state only; see signal_color_rendered for video evidence"
+      }
+    },
+    {
+      "requirement_id": "V07E1F4-S2",
+      "check": "signal_in_view",
+      "status": "NEEDS_REVIEW",
+      "evidence_source": "rendered",
+      "evidence": {
+        "frames_with_light_head_fully_in_view": 130,
+        "frames": 130,
+        "checked_until_s": null,
+        "min_light_head_height_px": 10.3,
+        "thresholds_px": {
+          "pass": 20,
+          "review": 10
+        }
+      }
+    },
+    {
+      "requirement_id": "V07E1F4-S2",
+      "check": "signal_color_rendered",
+      "status": "NEEDS_REVIEW",
+      "evidence_source": "rendered",
+      "evidence": {
+        "per_phase_agreement": {
+          "Red": "95/96",
+          "Green": "23/26"
+        },
+        "transitions": [
+          {
+            "state": "Green",
+            "scheduled_s": 5,
+            "first_rendered_s": 5.1,
+            "within_tolerance": true
+          },
+          {
+            "state": "Red",
+            "scheduled_s": 8,
+            "first_rendered_s": 8.1,
+            "within_tolerance": true
+          }
+        ],
+        "samples_time_expected_seen_redscore_greenscore": [
+          [
+            0.0,
+            "Red",
+            "Red",
+            0.15,
+            0.0
+          ],
+          [
+            1.0,
+            "Red",
+            "Red",
+            0.312,
+            0.0
+          ],
+          [
+            2.0,
+            "Red",
+            "Red",
+            0.25,
+            0.0
+          ],
+          [
+            3.0,
+            "Red",
+            "Red",
+            0.229,
+            0.0
+          ],
+          [
+            4.0,
+            "Red",
+            "Red",
+            0.257,
+            0.0
+          ],
+          [
+            5.0,
+            "Green",
+            "Red",
+            0.229,
+            0.0
+          ],
+          [
+            5.1,
+            "Green",
+            "Green",
+            0.0,
+            0.133
+          ],
+          [
+            5.2,
+            "Green",
+            "Green",
+            0.0,
+            0.133
+          ],
+          [
+            5.3,
+            "Green",
+            "Green",
+            0.0,
+            0.133
+          ],
+          [
+            5.4,
+            "Green",
+            "Green",
+            0.0,
+            0.133
+          ],
+          [
+            6.0,
+            "Green",
+            "Green",
+            0.0,
+            0.2
+          ],
+          [
+            7.0,
+            "Green",
+            "Green",
+            0.0,
+            0.233
+          ],
+          [
+            8.0,
+            "Red",
+            "Green",
+            0.0,
+            0.233
+          ],
+          [
+            8.1,
+            "Red",
+            "Red",
+            0.24,
+            0.0
+          ],
+          [
+            8.2,
+            "Red",
+            "Red",
+            0.24,
+            0.0
+          ],
+          [
+            8.3,
+            "Red",
+            "Red",
+            0.24,
+            0.0
+          ],
+          [
+            8.4,
+            "Red",
+            "Red",
+            0.32,
+            0.0
+          ],
+          [
+            9.0,
+            "Red",
+            "Red",
+            0.4,
+            0.0
+          ],
+          [
+            10.0,
+            "Red",
+            "Red",
+            0.36,
+            0.0
+          ],
+          [
+            11.0,
+            "Red",
+            "Red",
+            0.4,
+            0.0
+          ],
+          [
+            12.0,
+            "Red",
+            "Red",
+            0.267,
+            0.0
+          ]
+        ],
+        "method": "lamp-position colour scores inside projected light-head box",
+        "caveat": "Lit lamps render desaturated at noon; low contrast. See signal_zoom.png."
+      }
+    },
+    {
+      "requirement_id": "V07E1F4-N1",
+      "check": "no_spawned_obstacles",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "spawned_actors_besides_ego": []
+      }
+    },
+    {
+      "requirement_id": "V07E1F4-N1",
+      "check": "no_other_dynamic_actors",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "start": [],
+        "end": [],
+        "note": "Parked level meshes are scenery, not actors"
+      }
+    },
+    {
+      "requirement_id": "V07E1F4-N1",
+      "check": "level_vehicles_hidden",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "map_parked_vehicles_hidden": 48,
+        "note": "Town10HD level-placed vehicles disabled for the clip"
+      }
+    }
+  ],
+  "evidence_images": {
+    "contact_sheet": "/home/yuga/generative_simulator/runs/internvl_round2/validation/v07_e1_f4/contact_sheet.png",
+    "key_frame_times_s": [
+      0.0,
+      2.0,
+      3.0,
+      4.0,
+      6.5,
+      8.0,
+      11.0,
+      12.9
+    ]
+  },
+  "visual_verification": "Automated pixel checks only. Human review of contact_sheet.png / video still recommended."
+}

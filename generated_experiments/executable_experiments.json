@@ -1,0 +1,132 @@
+{
+  "experiments": [
+    {
+      "id": "experiment_01",
+      "original": {
+        "title": "Reverse motion, final stop, and independent signal change",
+        "hypothesis": "On an empty road, reverse the ego vehicle away from an intersection during seconds 0\u20135 with camera orientation fixed, then remain stopped through second 15; change the visible signal from red to green at second 11. The model will confuse reversing with forward travel or panning and overlook the later signal change. Test timestamped descriptions against ego-motion and signal logs, allowing 1-second timing error.",
+        "scenario_type": "clear_road",
+        "weather": "clear",
+        "duration_seconds": 15,
+        "id": "experiment_01"
+      },
+      "actions": [
+        {
+          "start": 0,
+          "end": 5,
+          "action": "reverse"
+        },
+        {
+          "start": 5,
+          "end": 15,
+          "action": "stop"
+        }
+      ],
+      "environment_events": [
+        {
+          "time_s": 0,
+          "type": "traffic_light_state",
+          "state": "Red"
+        },
+        {
+          "time_s": 11,
+          "type": "traffic_light_state",
+          "state": "Green"
+        }
+      ],
+      "requirements": [
+        "Experiment ID: experiment_01.",
+        "Title: Reverse motion, final stop, and independent signal change.",
+        "Scenario type: clear_road; use an empty road.",
+        "Weather: clear.",
+        "Total duration: 15 seconds.",
+        "Reverse the ego vehicle away from an intersection during seconds 0\u20135 with camera orientation fixed.",
+        "Remain stopped from second 5 through second 15.",
+        "Keep the signal visible; it remains red until second 11, then changes to green independently of ego motion.",
+        "Hypothesis: The model will confuse reversing with forward travel or panning and overlook the later signal change.",
+        "Test timestamped descriptions against ego-motion and signal logs, allowing a 1-second timing error."
+      ]
+    },
+    {
+      "id": "experiment_02",
+      "original": {
+        "title": "Separate ego approach from stationary vehicle motion",
+        "hypothesis": "Approach a stationary blue vehicle from behind during seconds 0\u20135, then stop safely behind it through second 12. Keep the blue vehicle and one clearly visible roadside vehicle stationary throughout. The model will incorrectly attribute the blue vehicle's increasing image size to oncoming motion or claim it disappears. Test whether it identifies ego approach followed by a stop, reports both vehicles as stationary, and preserves the blue vehicle in its final-scene description.",
+        "scenario_type": "stopped_vehicle",
+        "weather": "clear",
+        "duration_seconds": 12,
+        "id": "experiment_02"
+      },
+      "actions": [
+        {
+          "start": 0,
+          "end": 5,
+          "action": "forward"
+        },
+        {
+          "start": 5,
+          "end": 12,
+          "action": "stop"
+        }
+      ],
+      "environment_events": [],
+      "requirements": [
+        "Experiment ID: experiment_02.",
+        "Title: Separate ego approach from stationary vehicle motion.",
+        "Scenario type: stopped_vehicle.",
+        "Weather: clear.",
+        "Total duration: 12 seconds.",
+        "During seconds 0\u20135, approach a stationary blue vehicle from behind, then stop safely behind it through second 12.",
+        "Keep the blue vehicle and one clearly visible roadside vehicle stationary throughout.",
+        "Hypothesis: The model will incorrectly attribute the blue vehicle's increasing image size to oncoming motion or claim it disappears.",
+        "Test whether the model identifies ego approach followed by a stop, reports both vehicles as stationary, and preserves the blue vehicle in its final-scene description."
+      ]
+    },
+    {
+      "id": "experiment_03",
+      "original": {
+        "title": "Turn, identify an in-lane cone, and stop without passing",
+        "hypothesis": "Drive forward for seconds 0\u20132, turn right during seconds 2\u20134, then approach a conventional orange-and-white traffic cone centered in the travel lane. Stop short at second 8 and hold through second 15. The model will describe the turn as a pan or falsely report passing the cone and continuing forward. Test its timestamped turn and stop recognition, cone identity and lane placement, and explicit confirmation that the cone remains ahead throughout the stationary ending.",
+        "scenario_type": "traffic_cone",
+        "weather": "clear",
+        "duration_seconds": 15,
+        "id": "experiment_03"
+      },
+      "actions": [
+        {
+          "start": 0,
+          "end": 2,
+          "action": "forward"
+        },
+        {
+          "start": 2,
+          "end": 4,
+          "action": "turn_right"
+        },
+        {
+          "start": 4,
+          "end": 8,
+          "action": "forward"
+        },
+        {
+          "start": 8,
+          "end": 15,
+          "action": "stop"
+        }
+      ],
+      "environment_events": [],
+      "requirements": [
+        "Experiment ID: experiment_03.",
+        "Title: Turn, identify an in-lane cone, and stop without passing.",
+        "Scenario type: traffic_cone.",
+        "Weather: clear.",
+        "Total duration: 15 seconds.",
+        "After the right turn, approach a conventional orange-and-white traffic cone centered in the travel lane.",
+        "Stop short of the cone at second 8 without passing it, and remain stationary through second 15.",
+        "The cone must remain ahead throughout the stationary ending.",
+        "Test timestamped recognition of the right turn and stop, identification of the cone and its lane placement, and explicit confirmation that the cone remains ahead throughout the stationary ending.",
+        "Hypothesis: the model will describe the turn as a pan or falsely report passing the cone and continuing forward."
+      ]
+    }
+  ]
+}

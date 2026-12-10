@@ -1,0 +1,8 @@
+V06E1F1-G1: Video is decodable, 12 s long, 120 frames at 10 FPS
+V06E1F1-G2: Continuous footage without teleports or cuts
+V06E1F1-G3: Weather: clear
+V06E1F1-G4: Rigid dashboard camera; no independent pan
+V06E1F1-M1: forward from 0s to 7s
+V06E1F1-M2: Stopped from 7s to 12s
+V06E1F1-N1: No obstacles or other road users
+V06E1F1-N2: No timed traffic-light changes

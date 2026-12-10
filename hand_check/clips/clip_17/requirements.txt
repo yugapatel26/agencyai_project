@@ -1,0 +1,14 @@
+V04E3-G1: Video is decodable, 12 s long, 120 frames at 10 FPS
+V04E3-G2: Continuous footage without teleports or cuts
+V04E3-G3: Weather: clear
+V04E3-G4: Rigid dashboard camera; no independent pan
+V04E3-M1: forward from 0s to 3s
+V04E3-M2: Stopped from 3s to 5s
+V04E3-M3: reverse from 5s to 9s
+V04E3-M4: Stopped from 9s to 12s
+V04E3-N3: No vehicles other than those requested
+V04E3-N2: No timed traffic-light changes
+V04E3-A1: Plain orange traffic cone, stationary, centred in the ego lane
+V04E3-A2: Plain orange traffic cone
+V04E3-A3: Never passes the obstacle; it stays ahead and visible; approach and stop short with positive clearance
+V04E3-A6: Requested bumper-to-obstacle distances (tolerance max(1.5 m, 15%))

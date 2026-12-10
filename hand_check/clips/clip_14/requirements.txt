@@ -1,0 +1,13 @@
+V07E2-G1: Video is decodable, 12 s long, 120 frames at 10 FPS
+V07E2-G2: Continuous footage without teleports or cuts
+V07E2-G3: Weather: clear
+V07E2-G4: Rigid dashboard camera; no independent pan
+V07E2-M1: forward from 0s to 4s
+V07E2-M2: turn left from 4s to 8s
+V07E2-M3: forward from 8s to 12s
+V07E2-N1: No obstacles or other road users
+V07E2-N2: No timed traffic-light changes
+V07E2-U1: Preselect an intersection by inspecting an existing distinctive building facade that is visible on the initial approach and leaves the dashboard view during a left turn.
+V07E2-U2: Choose the start pose so the existing facade is visible during 0–4 s.
+V07E2-U3: Choose the start pose so the existing facade exits the image during 5–7 s.
+V07E2-U4: Choose the start pose so the existing facade remains outside the image during 8–12 s.

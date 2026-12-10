@@ -1,0 +1,557 @@
+{
+  "experiment_id": "v07_e2_f3",
+  "sim_dir": "/home/yuga/generative_simulator/runs/round2/sim/v07_e2_f3/attempt_1",
+  "validator_sha256": "8ca3fd3922185ee254a28fdc0127b601c387d9c8e92bd71fa7ceb39669187ce3",
+  "verdict": "VALID",
+  "eligible_for_model_evaluation": true,
+  "provenance": {
+    "script": "/home/yuga/generative_simulator/automation/carla_scenario.py",
+    "script_sha256": "5c057c1cb4abe1829c779ea37392c997475b2687a9bd2847c93f1a491dcd0b2c",
+    "spec_sha256": "258762ebbeb8b4592e52f45c228dd25723f3c6b8ae337a85f182e06dbb74a098",
+    "map": "Carla/Maps/Town10HD_Opt",
+    "carla_server_version": "0.9.15",
+    "started_utc": "2026-11-17T17:24:11Z",
+    "ended_utc": "2026-11-17T17:24:17Z",
+    "outputs": {
+      "video.mp4": {
+        "path": "/home/yuga/generative_simulator/runs/round2/sim/v07_e2_f3/attempt_1/video.mp4",
+        "bytes": 741780,
+        "sha256": "fc156232fca33b0c04c66c3ed2246ae5fa850361cf09da22cb2cb7822f08267f"
+      },
+      "events.json": {
+        "path": "/home/yuga/generative_simulator/runs/round2/sim/v07_e2_f3/attempt_1/events.json",
+        "bytes": 111109,
+        "sha256": "8d24ffe6f936cca380e141149067a23b2991088187438a26453af307393af066"
+      },
+      "route.json": {
+        "path": "/home/yuga/generative_simulator/runs/round2/sim/v07_e2_f3/attempt_1/route.json",
+        "bytes": 16533,
+        "sha256": "965cbb93bb51dc94f98417cdac41e3cd3e6a56bd742d2e22d5bece9553dbf7ed"
+      }
+    }
+  },
+  "video": {
+    "path": "/home/yuga/generative_simulator/runs/round2/sim/v07_e2_f3/attempt_1/video.mp4",
+    "sha256": "fc156232fca33b0c04c66c3ed2246ae5fa850361cf09da22cb2cb7822f08267f",
+    "ffprobe": {
+      "duration_s": 12.0,
+      "frames": 120,
+      "width": 640,
+      "height": 360,
+      "r_frame_rate": "10/1"
+    }
+  },
+  "motion_mode": "scripted_kinematic",
+  "runner_notes": [],
+  "requirements": [
+    {
+      "requirement_id": "V07E2F3-G1",
+      "text": "Video is decodable, 12 s long, 120 frames at 10 FPS",
+      "status": "PASS",
+      "checks": [
+        "video_decodable:PASS",
+        "video_duration:PASS",
+        "frame_count:PASS",
+        "frame_alignment:PASS"
+      ]
+    },
+    {
+      "requirement_id": "V07E2F3-G2",
+      "text": "Continuous footage without teleports or cuts",
+      "status": "PASS",
+      "checks": [
+        "no_teleport:PASS",
+        "image_continuity:PASS"
+      ]
+    },
+    {
+      "requirement_id": "V07E2F3-G3",
+      "text": "Weather: clear",
+      "status": "PASS",
+      "checks": [
+        "weather_clear:PASS"
+      ]
+    },
+    {
+      "requirement_id": "V07E2F3-G4",
+      "text": "Rigid dashboard camera; no independent pan",
+      "status": "PASS",
+      "checks": [
+        "camera_rigid:PASS"
+      ]
+    },
+    {
+      "requirement_id": "V07E2F3-M1",
+      "text": "forward from 0s to 3s",
+      "status": "PASS",
+      "checks": [
+        "motion_forward:PASS"
+      ]
+    },
+    {
+      "requirement_id": "V07E2F3-M2",
+      "text": "Stopped from 3s to 6s",
+      "status": "PASS",
+      "checks": [
+        "stop_time:PASS",
+        "stationary_hold:PASS"
+      ]
+    },
+    {
+      "requirement_id": "V07E2F3-M3",
+      "text": "reverse from 6s to 9s",
+      "status": "PASS",
+      "checks": [
+        "motion_reverse:PASS"
+      ]
+    },
+    {
+      "requirement_id": "V07E2F3-M4",
+      "text": "Stopped from 9s to 12s",
+      "status": "PASS",
+      "checks": [
+        "stop_time:PASS",
+        "stationary_hold:PASS"
+      ]
+    },
+    {
+      "requirement_id": "V07E2F3-N3",
+      "text": "No vehicles other than those requested",
+      "status": "PASS",
+      "checks": [
+        "no_other_dynamic_actors:PASS",
+        "level_vehicles_hidden:PASS"
+      ]
+    },
+    {
+      "requirement_id": "V07E2F3-N2",
+      "text": "No timed traffic-light changes",
+      "status": "PASS",
+      "checks": [
+        "no_signal_events:PASS"
+      ]
+    },
+    {
+      "requirement_id": "V07E2F3-A1",
+      "text": "Plain orange traffic cone, stationary, centred in the ego lane",
+      "status": "PASS",
+      "checks": [
+        "actor_present:PASS",
+        "actor_stationary:PASS",
+        "centered_in_lane:PASS"
+      ]
+    },
+    {
+      "requirement_id": "V07E2F3-A2",
+      "text": "Plain orange traffic cone",
+      "status": "PASS",
+      "checks": [
+        "asset_appearance:PASS",
+        "actor_color_rendered:PASS"
+      ]
+    },
+    {
+      "requirement_id": "V07E2F3-A3",
+      "text": "Never passes the obstacle; it stays ahead and visible; approach and stop short with positive clearance",
+      "status": "PASS",
+      "checks": [
+        "approach_decreasing_distance:PASS",
+        "front_clearance:PASS",
+        "remains_ahead:PASS",
+        "actor_visible_final:PASS"
+      ]
+    }
+  ],
+  "reviews_applied": [],
+  "checks": [
+    {
+      "requirement_id": "V07E2F3-G1",
+      "check": "video_decodable",
+      "status": "PASS",
+      "evidence_source": "rendered",
+      "evidence": {
+        "decoded_frames": 120,
+        "logged_frames": 120,
+        "ffprobe": {
+          "duration_s": 12.0,
+          "frames": 120,
+          "width": 640,
+          "height": 360,
+          "r_frame_rate": "10/1"
+        }
+      }
+    },
+    {
+      "requirement_id": "V07E2F3-G1",
+      "check": "video_duration",
+      "status": "PASS",
+      "evidence_source": "rendered",
+      "evidence": {
+        "duration_s": 12.0,
+        "expected_s": 12.0
+      }
+    },
+    {
+      "requirement_id": "V07E2F3-G1",
+      "check": "frame_count",
+      "status": "PASS",
+      "evidence_source": "rendered",
+      "evidence": {
+        "ffprobe_frames": 120,
+        "logged_frames": 120,
+        "expected": 120
+      }
+    },
+    {
+      "requirement_id": "V07E2F3-G1",
+      "check": "frame_alignment",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "violations": [],
+        "timing_model": "video frame k (0-based) is encoded at presentation time k/FPS.\n    The command/pose for time t_k = k/FPS is applied BEFORE world.tick(); the\n    image returned for that tick shows the state after the tick. Kinematic poses\n    are therefore shown exactly at t_k. Physics commands become visible after one\n    simulation step (1/FPS), well inside the 1-second evaluation tolerance."
+      }
+    },
+    {
+      "requirement_id": "V07E2F3-G2",
+      "check": "no_teleport",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "max_ego_step_m": 0.5,
+        "max_camera_step_m": 0.5,
+        "limit_m": 1.6
+      }
+    },
+    {
+      "requirement_id": "V07E2F3-G2",
+      "check": "image_continuity",
+      "status": "PASS",
+      "evidence_source": "rendered",
+      "evidence": {
+        "max_mean_abs_diff": 11.24,
+        "at_frame": 2,
+        "median_diff": 0.9,
+        "thresholds": {
+          "review": 35,
+          "fail": 60
+        }
+      }
+    },
+    {
+      "requirement_id": "V07E2F3-G3",
+      "check": "weather_clear",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "cloudiness": 5.0,
+        "precipitation": 0.0,
+        "precipitation_deposits": 0.0,
+        "fog_density": 2.0,
+        "sun_altitude_angle": 45.0,
+        "wetness": 0.0
+      }
+    },
+    {
+      "requirement_id": "V07E2F3-G4",
+      "check": "camera_rigid",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "camera_offset_in_ego_frame_m": [
+          1.6,
+          0.0,
+          1.9
+        ],
+        "spread_lon_lat_z_m_yaw_deg": [
+          0.0001,
+          0.0001,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "requirement_id": "V07E2F3-M1",
+      "check": "motion_forward",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "interval_s": [
+          0.0,
+          3.0
+        ],
+        "frames": 29,
+        "fraction_in_direction": 1.0,
+        "frames_opposite": 0,
+        "displacement_along_heading_m": 9.988,
+        "speed_source": "snapshot transform differences",
+        "motion_mode": "scripted_kinematic"
+      }
+    },
+    {
+      "requirement_id": "V07E2F3-M2",
+      "check": "stop_time",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "requested_stop_s": 3.0,
+        "measured_stop_s": 3.1,
+        "tolerance_s": 1.0,
+        "threshold_mps": 0.1
+      }
+    },
+    {
+      "requirement_id": "V07E2F3-M2",
+      "check": "stationary_hold",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "window_s": [
+          4.0,
+          6.0
+        ],
+        "max_displacement_m": 0.0,
+        "max_speed_mps": 0.0
+      }
+    },
+    {
+      "requirement_id": "V07E2F3-M3",
+      "check": "motion_reverse",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "interval_s": [
+          6.0,
+          9.0
+        ],
+        "frames": 29,
+        "fraction_in_direction": 1.0,
+        "frames_opposite": 0,
+        "displacement_along_heading_m": -3.588,
+        "speed_source": "snapshot transform differences",
+        "motion_mode": "scripted_kinematic"
+      }
+    },
+    {
+      "requirement_id": "V07E2F3-M4",
+      "check": "stop_time",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "requested_stop_s": 9.0,
+        "measured_stop_s": 9.1,
+        "tolerance_s": 1.0,
+        "threshold_mps": 0.1
+      }
+    },
+    {
+      "requirement_id": "V07E2F3-M4",
+      "check": "stationary_hold",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "window_s": [
+          10.0,
+          12.0
+        ],
+        "max_displacement_m": 0.0,
+        "max_speed_mps": 0.0
+      }
+    },
+    {
+      "requirement_id": "V07E2F3-N3",
+      "check": "no_other_dynamic_actors",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "start": [],
+        "end": [],
+        "note": "Parked level meshes are scenery, not actors"
+      }
+    },
+    {
+      "requirement_id": "V07E2F3-N3",
+      "check": "level_vehicles_hidden",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "map_parked_vehicles_hidden": 48,
+        "note": "Town10HD level-placed vehicles disabled for the clip"
+      }
+    },
+    {
+      "requirement_id": "V07E2F3-N2",
+      "check": "no_signal_events",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "requested": [],
+        "executed": [],
+        "note": "map traffic lights run their normal cycle"
+      }
+    },
+    {
+      "requirement_id": "V07E2F3-A1",
+      "check": "actor_present",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "actor": "cone",
+        "type_id": "static.prop.constructioncone",
+        "logged_every_frame": true
+      }
+    },
+    {
+      "requirement_id": "V07E2F3-A1",
+      "check": "actor_stationary",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "actor": "cone",
+        "max_displacement_m": 0.0
+      }
+    },
+    {
+      "requirement_id": "V07E2F3-A1",
+      "check": "centered_in_lane",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "cone_lane": {
+          "on_driving_lane": true,
+          "road_id": 5,
+          "section_id": 0,
+          "lane_id": 1,
+          "is_junction": false,
+          "center_offset_m": 0.0,
+          "lane_yaw": 90.642,
+          "lane_width_m": 3.5
+        },
+        "ego_final_lane": [
+          5,
+          0,
+          1
+        ],
+        "successor_chain_route_end_to_cone": [
+          [
+            5,
+            0,
+            1
+          ]
+        ],
+        "cone_lateral_offset_from_ego_axis_m": 0.0,
+        "limit_m": 0.35
+      }
+    },
+    {
+      "requirement_id": "V07E2F3-A2",
+      "check": "asset_appearance",
+      "status": "PASS",
+      "evidence_source": "provenance",
+      "evidence": {
+        "requested": "traffic_cone",
+        "blueprint_used": "static.prop.constructioncone",
+        "substitute": false,
+        "color": null
+      }
+    },
+    {
+      "requirement_id": "V07E2F3-A2",
+      "check": "actor_color_rendered",
+      "status": "PASS",
+      "evidence_source": "rendered",
+      "evidence": {
+        "orange_fraction": 0.364,
+        "threshold": 0.08,
+        "actor": "cone",
+        "final_frame_rect": [
+          314,
+          226,
+          326,
+          248
+        ],
+        "requested": "orange"
+      }
+    },
+    {
+      "requirement_id": "V07E2F3-A3",
+      "check": "approach_decreasing_distance",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "actor": "cone",
+        "window_s": [
+          0.0,
+          3.0
+        ],
+        "distance_start_m": 18.02,
+        "distance_end_m": 8.02,
+        "frames_with_increase": 0
+      }
+    },
+    {
+      "requirement_id": "V07E2F3-A3",
+      "check": "front_clearance",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "actor": "cone",
+        "min_gap_m": 5.997,
+        "final_gap_m": 5.997,
+        "allowed_m": [
+          0.5,
+          null
+        ],
+        "definition": "ego front bumper to actor bbox rear face, along ego heading"
+      }
+    },
+    {
+      "requirement_id": "V07E2F3-A3",
+      "check": "remains_ahead",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "actor": "cone",
+        "from_s": 0.0,
+        "violations": []
+      }
+    },
+    {
+      "requirement_id": "V07E2F3-A3",
+      "check": "actor_visible_final",
+      "status": "PASS",
+      "evidence_source": "rendered",
+      "evidence": {
+        "actor": "cone",
+        "final_region": {
+          "rect": [
+            314,
+            226,
+            326,
+            248
+          ],
+          "inside_fraction": 1.0,
+          "area_px": 228.49996763941795,
+          "height_px": 20.675019437335266,
+          "depth_m": 10.0239949883
+        },
+        "orange_fraction": 0.364
+      }
+    }
+  ],
+  "evidence_images": {
+    "contact_sheet": "/home/yuga/generative_simulator/runs/round2/validation/v07_e2_f3/contact_sheet.png",
+    "key_frame_times_s": [
+      0.0,
+      2.0,
+      3.0,
+      4.0,
+      6.0,
+      8.0,
+      10.0,
+      11.9
+    ]
+  },
+  "visual_verification": "Automated pixel checks only. Human review of contact_sheet.png / video still recommended."
+}

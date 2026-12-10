@@ -1,0 +1,11 @@
+V06E2F4-G1: Video is decodable, 12 s long, 120 frames at 10 FPS
+V06E2F4-G2: Continuous footage without teleports or cuts
+V06E2F4-G3: Weather: rain
+V06E2F4-G4: Rigid dashboard camera; no independent pan
+V06E2F4-M1: forward from 0s to 4s
+V06E2F4-M2: Stopped from 4s to 12s
+V06E2F4-N3: No vehicles other than those requested
+V06E2F4-N2: No timed traffic-light changes
+V06E2F4-A1: Plain orange traffic cone, stationary, centred in the ego lane
+V06E2F4-A2: Plain orange traffic cone
+V06E2F4-A3: Never passes the obstacle; it stays ahead and visible; approach and stop short with positive clearance

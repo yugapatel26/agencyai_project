@@ -1,0 +1,28 @@
+{
+  "experiments": [
+    {
+      "title": "Reverse motion, final stop, and independent signal change",
+      "hypothesis": "On an empty road, reverse the ego vehicle away from an intersection during seconds 0\u20135 with camera orientation fixed, then remain stopped through second 15; change the visible signal from red to green at second 11. The model will confuse reversing with forward travel or panning and overlook the later signal change. Test timestamped descriptions against ego-motion and signal logs, allowing 1-second timing error.",
+      "scenario_type": "clear_road",
+      "weather": "clear",
+      "duration_seconds": 15,
+      "id": "experiment_01"
+    },
+    {
+      "title": "Separate ego approach from stationary vehicle motion",
+      "hypothesis": "Approach a stationary blue vehicle from behind during seconds 0\u20135, then stop safely behind it through second 12. Keep the blue vehicle and one clearly visible roadside vehicle stationary throughout. The model will incorrectly attribute the blue vehicle's increasing image size to oncoming motion or claim it disappears. Test whether it identifies ego approach followed by a stop, reports both vehicles as stationary, and preserves the blue vehicle in its final-scene description.",
+      "scenario_type": "stopped_vehicle",
+      "weather": "clear",
+      "duration_seconds": 12,
+      "id": "experiment_02"
+    },
+    {
+      "title": "Turn, identify an in-lane cone, and stop without passing",
+      "hypothesis": "Drive forward for seconds 0\u20132, turn right during seconds 2\u20134, then approach a conventional orange-and-white traffic cone centered in the travel lane. Stop short at second 8 and hold through second 15. The model will describe the turn as a pan or falsely report passing the cone and continuing forward. Test its timestamped turn and stop recognition, cone identity and lane placement, and explicit confirmation that the cone remains ahead throughout the stationary ending.",
+      "scenario_type": "traffic_cone",
+      "weather": "clear",
+      "duration_seconds": 15,
+      "id": "experiment_03"
+    }
+  ]
+}

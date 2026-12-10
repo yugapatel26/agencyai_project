@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.secrets/
+*.mp4
+.env
+
+# data/: upload only the run tables and the checker reports. Everything else stays local.
+data/**
+!data/**/
+!data/*/summary.md
+!data/*/validation/*/validation.json
+
+# Course write-up: kept local, not on GitHub
+summary.md

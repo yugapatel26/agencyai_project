@@ -1,0 +1,14 @@
+V08E3-G1: Video is decodable, 12 s long, 120 frames at 10 FPS
+V08E3-G2: Continuous footage without teleports or cuts
+V08E3-G3: Weather: clear
+V08E3-G4: Rigid dashboard camera; no independent pan
+V08E3-M1: forward from 0s to 7s
+V08E3-M2: Stopped from 7s to 12s
+V08E3-N3: No vehicles other than those requested
+V08E3-N2: No timed traffic-light changes
+V08E3-A1: Plain orange traffic cone, stationary, centred in the ego lane
+V08E3-A2: Plain orange traffic cone
+V08E3-A3: Never passes the obstacle; it stays ahead and visible; approach and stop short with positive clearance
+V08E3-A6: Requested bumper-to-obstacle distances (tolerance max(1.5 m, 15%))
+V08E3-U1: Precheck the dashboard rendering to verify initial and continuous cone visibility.
+V08E3-U2: Perform a frame-by-frame visibility audit for comparison with the model's answers.

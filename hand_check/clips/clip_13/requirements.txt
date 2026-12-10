@@ -1,0 +1,9 @@
+V03E1F1-G1: Video is decodable, 12 s long, 120 frames at 10 FPS
+V03E1F1-G2: Continuous footage without teleports or cuts
+V03E1F1-G3: Weather: clear
+V03E1F1-G4: Rigid dashboard camera; no independent pan
+V03E1F1-M1: forward from 0s to 2s
+V03E1F1-M2: Stopped from 2s to 12s
+V03E1F1-N1: No obstacles or other road users
+V03E1F1-N2: No timed traffic-light changes
+V03E1F1-U1: Execute three separate runs. This output format provides only one action timeline, so actions encodes the first run only; it cannot encode all three runs as separate executable timelines.

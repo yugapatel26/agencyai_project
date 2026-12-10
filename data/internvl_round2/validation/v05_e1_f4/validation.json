@@ -1,0 +1,432 @@
+{
+  "experiment_id": "v05_e1_f4",
+  "sim_dir": "/home/yuga/generative_simulator/runs/internvl_round2/sim/v05_e1_f4/attempt_1",
+  "validator_sha256": "8ca3fd3922185ee254a28fdc0127b601c387d9c8e92bd71fa7ceb39669187ce3",
+  "verdict": "VALID",
+  "eligible_for_model_evaluation": true,
+  "provenance": {
+    "script": "/home/yuga/generative_simulator/automation/carla_scenario.py",
+    "script_sha256": "f8a75efeaa8ec3803fb2bec633dfd1b4fbf9279444e01f3af0e35efe8eaf34d7",
+    "spec_sha256": "575a3f1dcafb758f1417e2f09ffa9cff2d40c655a1896133e73b9524e129e8ab",
+    "map": "Carla/Maps/Town10HD_Opt",
+    "carla_server_version": "0.9.15",
+    "started_utc": "2026-11-19T01:56:09Z",
+    "ended_utc": "2026-11-19T01:56:14Z",
+    "outputs": {
+      "video.mp4": {
+        "path": "/home/yuga/generative_simulator/runs/internvl_round2/sim/v05_e1_f4/attempt_1/video.mp4",
+        "bytes": 1054069,
+        "sha256": "5670d41becd541edb02dc91404defe153c3053884b7a05a0742117a9c7b17b73"
+      },
+      "events.json": {
+        "path": "/home/yuga/generative_simulator/runs/internvl_round2/sim/v05_e1_f4/attempt_1/events.json",
+        "bytes": 100434,
+        "sha256": "c988a05be6e6374eba93ab00d10f1112db2ed4e155bff0c22844459f541b8eca"
+      },
+      "route.json": {
+        "path": "/home/yuga/generative_simulator/runs/internvl_round2/sim/v05_e1_f4/attempt_1/route.json",
+        "bytes": 16468,
+        "sha256": "3317e3da762b5929248a19366b2578a43f0c6beb0e6855b8208213a4f1a8f944"
+      }
+    }
+  },
+  "video": {
+    "path": "/home/yuga/generative_simulator/runs/internvl_round2/sim/v05_e1_f4/attempt_1/video.mp4",
+    "sha256": "5670d41becd541edb02dc91404defe153c3053884b7a05a0742117a9c7b17b73",
+    "ffprobe": {
+      "duration_s": 12.0,
+      "frames": 120,
+      "width": 640,
+      "height": 360,
+      "r_frame_rate": "10/1"
+    }
+  },
+  "motion_mode": "scripted_kinematic",
+  "runner_notes": [],
+  "requirements": [
+    {
+      "requirement_id": "V05E1F4-G1",
+      "text": "Video is decodable, 12 s long, 120 frames at 10 FPS",
+      "status": "PASS",
+      "checks": [
+        "video_decodable:PASS",
+        "video_duration:PASS",
+        "frame_count:PASS",
+        "frame_alignment:PASS"
+      ]
+    },
+    {
+      "requirement_id": "V05E1F4-G2",
+      "text": "Continuous footage without teleports or cuts",
+      "status": "PASS",
+      "checks": [
+        "no_teleport:PASS",
+        "image_continuity:PASS"
+      ]
+    },
+    {
+      "requirement_id": "V05E1F4-G3",
+      "text": "Weather: rain",
+      "status": "PASS",
+      "checks": [
+        "weather_rain:PASS"
+      ]
+    },
+    {
+      "requirement_id": "V05E1F4-G4",
+      "text": "Rigid dashboard camera; no independent pan",
+      "status": "PASS",
+      "checks": [
+        "camera_rigid:PASS"
+      ]
+    },
+    {
+      "requirement_id": "V05E1F4-M1",
+      "text": "forward from 0s to 2s",
+      "status": "PASS",
+      "checks": [
+        "motion_forward:PASS"
+      ]
+    },
+    {
+      "requirement_id": "V05E1F4-M2",
+      "text": "turn left from 2s to 5s",
+      "status": "PASS",
+      "checks": [
+        "motion_turn_left:PASS",
+        "turn_visual_direction:PASS",
+        "lane_membership:PASS"
+      ]
+    },
+    {
+      "requirement_id": "V05E1F4-M3",
+      "text": "forward from 5s to 10s",
+      "status": "PASS",
+      "checks": [
+        "motion_forward:PASS"
+      ]
+    },
+    {
+      "requirement_id": "V05E1F4-M4",
+      "text": "Stopped from 10s to 12s",
+      "status": "PASS",
+      "checks": [
+        "stop_time:PASS",
+        "stationary_hold:PASS"
+      ]
+    },
+    {
+      "requirement_id": "V05E1F4-N1",
+      "text": "No obstacles or other road users",
+      "status": "PASS",
+      "checks": [
+        "no_spawned_obstacles:PASS",
+        "no_other_dynamic_actors:PASS",
+        "level_vehicles_hidden:PASS"
+      ]
+    },
+    {
+      "requirement_id": "V05E1F4-N2",
+      "text": "No timed traffic-light changes",
+      "status": "PASS",
+      "checks": [
+        "no_signal_events:PASS"
+      ]
+    }
+  ],
+  "reviews_applied": [],
+  "checks": [
+    {
+      "requirement_id": "V05E1F4-G1",
+      "check": "video_decodable",
+      "status": "PASS",
+      "evidence_source": "rendered",
+      "evidence": {
+        "decoded_frames": 120,
+        "logged_frames": 120,
+        "ffprobe": {
+          "duration_s": 12.0,
+          "frames": 120,
+          "width": 640,
+          "height": 360,
+          "r_frame_rate": "10/1"
+        }
+      }
+    },
+    {
+      "requirement_id": "V05E1F4-G1",
+      "check": "video_duration",
+      "status": "PASS",
+      "evidence_source": "rendered",
+      "evidence": {
+        "duration_s": 12.0,
+        "expected_s": 12.0
+      }
+    },
+    {
+      "requirement_id": "V05E1F4-G1",
+      "check": "frame_count",
+      "status": "PASS",
+      "evidence_source": "rendered",
+      "evidence": {
+        "ffprobe_frames": 120,
+        "logged_frames": 120,
+        "expected": 120
+      }
+    },
+    {
+      "requirement_id": "V05E1F4-G1",
+      "check": "frame_alignment",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "violations": [],
+        "timing_model": "video frame k (0-based) is encoded at presentation time k/FPS.\n    The command/pose for time t_k = k/FPS is applied BEFORE world.tick(); the\n    image returned for that tick shows the state after the tick. Kinematic poses\n    are therefore shown exactly at t_k. Physics commands become visible after one\n    simulation step (1/FPS), well inside the 1-second evaluation tolerance."
+      }
+    },
+    {
+      "requirement_id": "V05E1F4-G2",
+      "check": "no_teleport",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "max_ego_step_m": 1.183,
+        "max_camera_step_m": 1.192,
+        "limit_m": 1.6
+      }
+    },
+    {
+      "requirement_id": "V05E1F4-G2",
+      "check": "image_continuity",
+      "status": "PASS",
+      "evidence_source": "rendered",
+      "evidence": {
+        "max_mean_abs_diff": 18.54,
+        "at_frame": 41,
+        "median_diff": 10.53,
+        "thresholds": {
+          "review": 35,
+          "fail": 60
+        }
+      }
+    },
+    {
+      "requirement_id": "V05E1F4-G3",
+      "check": "weather_rain",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "cloudiness": 60.0,
+        "precipitation": 60.0,
+        "precipitation_deposits": 60.0,
+        "fog_density": 3.0,
+        "sun_altitude_angle": 45.0,
+        "wetness": 0.0
+      }
+    },
+    {
+      "requirement_id": "V05E1F4-G4",
+      "check": "camera_rigid",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "camera_offset_in_ego_frame_m": [
+          1.6,
+          -0.0,
+          1.9
+        ],
+        "spread_lon_lat_z_m_yaw_deg": [
+          0.0002,
+          0.0002,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "requirement_id": "V05E1F4-M1",
+      "check": "motion_forward",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "interval_s": [
+          0.0,
+          2.0
+        ],
+        "frames": 19,
+        "fraction_in_direction": 1.0,
+        "frames_opposite": 0,
+        "displacement_along_heading_m": 22.484,
+        "speed_source": "snapshot transform differences",
+        "motion_mode": "scripted_kinematic"
+      }
+    },
+    {
+      "requirement_id": "V05E1F4-M2",
+      "check": "motion_turn_left",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "yaw_before_deg": -179.4032,
+        "yaw_after_deg": 90.4323,
+        "yaw_delta_deg": -90.16,
+        "classified_direction": "left",
+        "yaw_change_outside_interval_deg": 0.62,
+        "convention": "CARLA yaw clockwise from above: +delta = right; cross-checked with lateral displacement along initial right vector"
+      }
+    },
+    {
+      "requirement_id": "V05E1F4-M2",
+      "check": "turn_visual_direction",
+      "status": "PASS",
+      "evidence_source": "rendered",
+      "evidence": {
+        "summed_horizontal_image_shift_px": 531.1,
+        "frames_shifting_expected_way": 26,
+        "frames": 30,
+        "expected": "negative (content moves left) for a right turn"
+      }
+    },
+    {
+      "requirement_id": "V05E1F4-M2",
+      "check": "lane_membership",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "frames_off_driving_lane": [],
+        "frames_far_from_lane_center": [],
+        "lane_sequence": [
+          [
+            17,
+            -1,
+            false
+          ],
+          [
+            7,
+            1,
+            false
+          ],
+          [
+            90,
+            1,
+            true
+          ],
+          [
+            24,
+            1,
+            true
+          ],
+          [
+            22,
+            -1,
+            false
+          ],
+          [
+            16,
+            1,
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "requirement_id": "V05E1F4-M3",
+      "check": "motion_forward",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "interval_s": [
+          5.0,
+          10.0
+        ],
+        "frames": 49,
+        "fraction_in_direction": 1.0,
+        "frames_opposite": 0,
+        "displacement_along_heading_m": 31.149,
+        "speed_source": "snapshot transform differences",
+        "motion_mode": "scripted_kinematic"
+      }
+    },
+    {
+      "requirement_id": "V05E1F4-M4",
+      "check": "stop_time",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "requested_stop_s": 10.0,
+        "measured_stop_s": 10.1,
+        "tolerance_s": 1.0,
+        "threshold_mps": 0.1
+      }
+    },
+    {
+      "requirement_id": "V05E1F4-M4",
+      "check": "stationary_hold",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "window_s": [
+          11.0,
+          12.0
+        ],
+        "max_displacement_m": 0.0,
+        "max_speed_mps": 0.0
+      }
+    },
+    {
+      "requirement_id": "V05E1F4-N1",
+      "check": "no_spawned_obstacles",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "spawned_actors_besides_ego": []
+      }
+    },
+    {
+      "requirement_id": "V05E1F4-N1",
+      "check": "no_other_dynamic_actors",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "start": [],
+        "end": [],
+        "note": "Parked level meshes are scenery, not actors"
+      }
+    },
+    {
+      "requirement_id": "V05E1F4-N1",
+      "check": "level_vehicles_hidden",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "map_parked_vehicles_hidden": 48,
+        "note": "Town10HD level-placed vehicles disabled for the clip"
+      }
+    },
+    {
+      "requirement_id": "V05E1F4-N2",
+      "check": "no_signal_events",
+      "status": "PASS",
+      "evidence_source": "measured",
+      "evidence": {
+        "requested": [],
+        "executed": [],
+        "note": "map traffic lights run their normal cycle"
+      }
+    }
+  ],
+  "evidence_images": {
+    "contact_sheet": "/home/yuga/generative_simulator/runs/internvl_round2/validation/v05_e1_f4/contact_sheet.png",
+    "key_frame_times_s": [
+      0.0,
+      2.0,
+      3.0,
+      4.0,
+      6.0,
+      8.0,
+      10.0,
+      11.9
+    ]
+  },
+  "visual_verification": "Automated pixel checks only. Human review of contact_sheet.png / video still recommended."
+}

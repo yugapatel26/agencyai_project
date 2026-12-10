@@ -1,0 +1,150 @@
+{
+  "clip_01": {
+    "run": "internvl_round2",
+    "experiment": "v08_e2_f4",
+    "checker_verdict": "INVALID",
+    "non_passing": [
+      "V08E2F4-A1:FAIL",
+      "V08E2F4-A3:FAIL"
+    ]
+  },
+  "clip_02": {
+    "run": "round2",
+    "experiment": "v06_e1_f3",
+    "checker_verdict": "VALID",
+    "non_passing": []
+  },
+  "clip_03": {
+    "run": "internvl_round1",
+    "experiment": "v08_e2",
+    "checker_verdict": "VALID",
+    "non_passing": []
+  },
+  "clip_04": {
+    "run": "internvl_round2",
+    "experiment": "v06_e2_f4",
+    "checker_verdict": "INVALID",
+    "non_passing": [
+      "V06E2F4-A3:FAIL"
+    ]
+  },
+  "clip_05": {
+    "run": "round2",
+    "experiment": "v02_e1_f2",
+    "checker_verdict": "VALID",
+    "non_passing": []
+  },
+  "clip_06": {
+    "run": "minicpm_round1",
+    "experiment": "v08_e3",
+    "checker_verdict": "INVALID",
+    "non_passing": [
+      "V08E3-U1:BLOCKED",
+      "V08E3-U2:BLOCKED"
+    ]
+  },
+  "clip_07": {
+    "run": "round2",
+    "experiment": "v01_e2_f3",
+    "checker_verdict": "VALID",
+    "non_passing": []
+  },
+  "clip_08": {
+    "run": "round2",
+    "experiment": "v06_e1_f1",
+    "checker_verdict": "VALID",
+    "non_passing": []
+  },
+  "clip_09": {
+    "run": "internvl_round1",
+    "experiment": "v10_e2",
+    "checker_verdict": "INVALID",
+    "non_passing": [
+      "V10E2-U1:BLOCKED"
+    ]
+  },
+  "clip_10": {
+    "run": "minicpm_round1",
+    "experiment": "v06_e2",
+    "checker_verdict": "INVALID",
+    "non_passing": [
+      "V06E2-U1:BLOCKED"
+    ]
+  },
+  "clip_11": {
+    "run": "minicpm_round2",
+    "experiment": "v08_e1_f4",
+    "checker_verdict": "VALID",
+    "non_passing": []
+  },
+  "clip_12": {
+    "run": "internvl_round2",
+    "experiment": "v03_e3_f3",
+    "checker_verdict": "VALID",
+    "non_passing": []
+  },
+  "clip_13": {
+    "run": "internvl_round2",
+    "experiment": "v03_e1_f1",
+    "checker_verdict": "INVALID",
+    "non_passing": [
+      "V03E1F1-U1:BLOCKED"
+    ]
+  },
+  "clip_14": {
+    "run": "minicpm_round1",
+    "experiment": "v07_e2",
+    "checker_verdict": "INVALID",
+    "non_passing": [
+      "V07E2-U1:BLOCKED",
+      "V07E2-U2:BLOCKED",
+      "V07E2-U3:BLOCKED",
+      "V07E2-U4:BLOCKED"
+    ]
+  },
+  "clip_15": {
+    "run": "internvl_round2",
+    "experiment": "v07_e2_f2",
+    "checker_verdict": "INVALID",
+    "non_passing": [
+      "V07E2F2-A3:FAIL"
+    ]
+  },
+  "clip_16": {
+    "run": "minicpm_round2",
+    "experiment": "v07_e1_f2",
+    "checker_verdict": "VALID",
+    "non_passing": []
+  },
+  "clip_17": {
+    "run": "internvl_round1",
+    "experiment": "v04_e3",
+    "checker_verdict": "INVALID",
+    "non_passing": [
+      "V04E3-A2:FAIL",
+      "V04E3-A3:FAIL"
+    ]
+  },
+  "clip_18": {
+    "run": "internvl_round1",
+    "experiment": "v03_e3",
+    "checker_verdict": "VALID",
+    "non_passing": []
+  },
+  "clip_19": {
+    "run": "round2",
+    "experiment": "v10_e1_f5",
+    "checker_verdict": "VALID",
+    "non_passing": []
+  },
+  "clip_20": {
+    "run": "round2",
+    "experiment": "v02_e2_f3",
+    "checker_verdict": "INVALID",
+    "non_passing": [
+      "V02E2F3-N1:FAIL",
+      "V02E2F3-U1:BLOCKED",
+      "V02E2F3-U2:BLOCKED"
+    ]
+  }
+}
